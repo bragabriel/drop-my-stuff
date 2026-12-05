@@ -10,18 +10,26 @@ export const CATEGORIES = [
 
 export type CategoryId = (typeof CATEGORIES)[number]['id'];
 
-export const CONDITIONS = ['excelente', 'bom', 'regular', 'desgastado'] as const;
+export const CONDITIONS = ['lacrado', 'excelente', 'bom', 'regular', 'desgastado'] as const;
 
 export type Condition = (typeof CONDITIONS)[number];
 
 interface ConditionInfo {
   label: string;
-  /** 4 = melhor estado, 1 = pior; usado pelo medidor de blocos na UI */
-  rank: 4 | 3 | 2 | 1;
+  /** 5 = melhor estado, 1 = pior; usado pelo medidor de blocos na UI */
+  rank: 5 | 4 | 3 | 2 | 1;
   description: string;
 }
 
+/** Maior rank possível — define quantos blocos o medidor de condição desenha. */
+export const MAX_CONDITION_RANK = 5;
+
 export const CONDITION_INFO: Record<Condition, ConditionInfo> = {
+  lacrado: {
+    label: 'Lacrado',
+    rank: 5,
+    description: 'Novo, ainda lacrado na embalagem original',
+  },
   excelente: {
     label: 'Excelente',
     rank: 4,
@@ -33,12 +41,12 @@ export const CONDITION_INFO: Record<Condition, ConditionInfo> = {
     description: 'Usado mas bem conservado',
   },
   regular: {
-    label: 'Regular',
+    label: 'Usado',
     rank: 2,
     description: 'Mostra desgaste mas totalmente funcional',
   },
   desgastado: {
-    label: 'Desgastado',
+    label: 'Gasto',
     rank: 1,
     description: 'Desgaste significativo mas ainda utilizável',
   },

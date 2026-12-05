@@ -85,7 +85,7 @@ export const ITEMS: Item[] = [
     summary: 'Layout ABNT2, conjunto sem fio slim. Bom estado de conservação.',
     description:
       'Combo Teclado e Mouse sem fio Logitech MK235, layout ABNT2. Acompanha receptor USB único. Boa autonomia de bateria e funcionamento normal em todas as teclas e botões.',
-    price: 0,
+    price: 50,
     category: 'eletronicos',
     condition: 'bom',
     media: [
@@ -99,7 +99,7 @@ export const ITEMS: Item[] = [
     summary: 'Switch Optical Brown, iluminação RGB por tecla. Boa resposta tátil.',
     description:
       'Teclado Mecânico Gamer Redragon Surara Pro RGB, na cor branca, com Switch Optical Brown e iluminação RGB individual por tecla. Ótima resposta tátil. Usado, com leve desgaste estético nas teclas mais usadas.',
-    price: 0,
+    price: 160,
     category: 'eletronicos',
     condition: 'bom',
     media: [
@@ -171,11 +171,11 @@ export const ITEMS: Item[] = [
   },
   {
     id: 20,
-    title: 'Mouse Logitech G sem fio',
-    summary: 'Mouse gamer sem fio com iluminação RGB. Sensor preciso, bom estado.',
+    title: 'Mouse Logitech G403 HERO com fio',
+    summary: 'Mouse gamer com fio, sensor HERO 25K e iluminação RGB. Bom estado.',
     description:
-      'Mouse gamer Logitech G sem fio, com iluminação RGB e sensor de alta precisão. Boa pegada e cliques responsivos. Usado, em bom estado de conservação.',
-    price: 0,
+      'Mouse gamer Logitech G403 HERO, com fio, sensor óptico HERO de até 25.600 DPI e iluminação RGB (logo e scroll). 6 botões programáveis, acompanha peso removível na base. Boa pegada e cliques responsivos. Usado, em bom estado de conservação.',
+    price: 110,
     category: 'eletronicos',
     condition: 'bom',
     media: [
@@ -275,7 +275,7 @@ export const ITEMS: Item[] = [
       '"O Codificador Limpo", de Robert C. Martin, sobre conduta profissional de engenharia de software. Exemplar novo, ainda lacrado na embalagem original.',
     price: 0,
     category: 'livros',
-    condition: 'excelente',
+    condition: 'lacrado',
     media: [
       { type: 'image', src: itemImage('livro-codificadorlimpo-1.webp'), alt: 'Capa do livro O Codificador Limpo, lacrado' },
       { type: 'image', src: itemImage('livro-codificadorlimpo-2.webp'), alt: 'Contracapa do livro O Codificador Limpo, lacrado' },
@@ -289,7 +289,7 @@ export const ITEMS: Item[] = [
       '"Microsserviços Prontos para Produção", de Susan J. Fowler (Novatec), ótimo para quem trabalha com arquitetura de software. Exemplar novo, ainda lacrado na embalagem original.',
     price: 0,
     category: 'livros',
-    condition: 'excelente',
+    condition: 'lacrado',
     media: [
       { type: 'image', src: itemImage('livro-microservicos-1.webp'), alt: 'Capa do livro Microsserviços Prontos para Produção, lacrado' },
       { type: 'image', src: itemImage('livro-microservicos-2.webp'), alt: 'Contracapa do livro Microsserviços Prontos para Produção, lacrado' },
@@ -303,7 +303,7 @@ export const ITEMS: Item[] = [
       '"O Investidor Inteligente", de Benjamin Graham, clássico sobre investimentos. Exemplar novo, ainda lacrado na embalagem original.',
     price: 0,
     category: 'livros',
-    condition: 'excelente',
+    condition: 'lacrado',
     media: [
       { type: 'image', src: itemImage('livro-investidor-1.webp'), alt: 'Capa do livro O Investidor Inteligente, lacrado' },
       { type: 'image', src: itemImage('livro-investidor-2.webp'), alt: 'Lombada do livro O Investidor Inteligente' },

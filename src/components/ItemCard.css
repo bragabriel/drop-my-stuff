@@ -109,6 +109,34 @@
   color: var(--text-muted);
 }
 
+/* Condição é o dado que mais varia item a item — peso maior chama mais
+   atenção que o resto da linha de meta, sem precisar de cor nova. */
+.item-card__condition-label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Medidor de condição: só reforço visual do que o texto já diz, por isso
+   fica aria-hidden — a leitura de tela depende só do label + description. */
+.item-card__condition-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: var(--space-2xs);
+  vertical-align: middle;
+}
+
+.item-card__condition-bar {
+  width: 8px;
+  height: 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--border);
+}
+
+.item-card__condition-bar--filled {
+  background-color: var(--text-muted);
+}
+
 .item-card__description {
   font-size: var(--text-sm);
   color: var(--text);
@@ -152,7 +180,6 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding-top: var(--space-2xs);
   font-size: var(--text-sm);
   text-decoration: underline;
   text-underline-offset: 3px;

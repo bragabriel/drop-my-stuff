@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import type { Item } from '../types/item'
-import { CATEGORIES, CONDITION_INFO } from '../types/item'
+import { CATEGORIES, CONDITION_INFO, MAX_CONDITION_RANK } from '../types/item'
 import { formatPrice } from '../utils/format'
 import { INSTAGRAM_URL } from '../utils/contact'
 import MediaCarousel from './MediaCarousel'
@@ -16,6 +16,7 @@ function ItemCard({ item }: ItemCardProps) {
   const categoryLabel = CATEGORIES.find((category) => category.id === item.category)?.label ?? item.category
   const conditionLabel = CONDITION_INFO[item.condition].label
   const conditionDescription = CONDITION_INFO[item.condition].description
+  const conditionRank = CONDITION_INFO[item.condition].rank
   const sold = item.sold === true
 
   return (
@@ -44,7 +45,22 @@ function ItemCard({ item }: ItemCardProps) {
         </div>
 
         <p className="item-card__meta">
-          {categoryLabel} · <span title={conditionDescription}>{conditionLabel}</span>
+          {categoryLabel} ·{' '}
+          <span className="item-card__condition-label" title={conditionDescription}>
+            {conditionLabel}
+          </span>
+          <span className="item-card__condition-meter" aria-hidden="true">
+            {Array.from({ length: MAX_CONDITION_RANK }, (_, i) => i + 1).map((step) => (
+              <span
+                key={step}
+                className={
+                  step <= conditionRank
+                    ? 'item-card__condition-bar item-card__condition-bar--filled'
+                    : 'item-card__condition-bar'
+                }
+              />
+            ))}
+          </span>
         </p>
 
         {expanded && (
