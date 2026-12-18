@@ -119,6 +119,12 @@ function MediaCarousel({ media, title }: MediaCarouselProps) {
                   loading="lazy"
                   decoding="async"
                 />
+                <span className="media-carousel__zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor">
+                    <circle cx="11" cy="11" r="7" strokeWidth="2" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                </span>
               </button>
             ) : (
               <video
