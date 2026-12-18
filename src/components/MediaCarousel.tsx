@@ -14,9 +14,20 @@ function prefersReducedMotion(): boolean {
 function MediaCarousel({ media, title }: MediaCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null)
   const slideRefs = useRef<Array<HTMLDivElement | null>>([])
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   const hasMultiple = media.length > 1
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    // showModal da o pacote completo de graca: foco preso dentro, Esc fecha e
+    // o foco volta para a foto que abriu.
+    if (lightboxIndex !== null && !dialog.open) dialog.showModal()
+    if (lightboxIndex === null && dialog.open) dialog.close()
+  }, [lightboxIndex])
 
   useEffect(() => {
     const track = trackRef.current
@@ -62,6 +73,20 @@ function MediaCarousel({ media, title }: MediaCarouselProps) {
     scrollToIndex(Math.min(media.length - 1, activeIndex + 1))
   }
 
+  function closeLightbox() {
+    setLightboxIndex(null)
+  }
+
+  function lightboxGoPrev() {
+    setLightboxIndex((index) => (index === null ? index : Math.max(0, index - 1)))
+  }
+
+  function lightboxGoNext() {
+    setLightboxIndex((index) => (index === null ? index : Math.min(media.length - 1, index + 1)))
+  }
+
+  const lightboxItem = lightboxIndex === null ? null : media[lightboxIndex]
+
   return (
     <div className="media-carousel">
       <div
@@ -81,13 +106,20 @@ function MediaCarousel({ media, title }: MediaCarouselProps) {
             }}
           >
             {item.type === 'image' ? (
-              <img
-                className="media-carousel__media"
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                decoding="async"
-              />
+              <button
+                type="button"
+                className="media-carousel__zoom"
+                onClick={() => setLightboxIndex(index)}
+                aria-label={`Ampliar foto: ${item.alt}`}
+              >
+                <img
+                  className="media-carousel__media"
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
             ) : (
               <video
                 className="media-carousel__media"
@@ -139,6 +171,75 @@ function MediaCarousel({ media, title }: MediaCarouselProps) {
           </button>
         </>
       )}
+
+      <dialog
+        className="media-lightbox"
+        ref={dialogRef}
+        aria-label={`Foto ampliada de ${title}`}
+        onClose={closeLightbox}
+        onClick={(event) => {
+          // Clique no backdrop: o alvo e o proprio dialog, nunca o conteudo.
+          if (event.target === dialogRef.current) closeLightbox()
+        }}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowLeft') lightboxGoPrev()
+          if (event.key === 'ArrowRight') lightboxGoNext()
+        }}
+      >
+        {lightboxItem && (
+          <div className="media-lightbox__stage">
+            {lightboxItem.type === 'image' ? (
+              <img className="media-lightbox__media" src={lightboxItem.src} alt={lightboxItem.alt} />
+            ) : (
+              <video
+                className="media-lightbox__media"
+                src={lightboxItem.src}
+                poster={lightboxItem.poster}
+                aria-label={lightboxItem.alt}
+                controls
+                autoPlay
+                playsInline
+              />
+            )}
+
+            <button
+              type="button"
+              className="media-lightbox__close"
+              onClick={closeLightbox}
+              aria-label="Fechar"
+            >
+              ×
+            </button>
+
+            {hasMultiple && (
+              <>
+                <button
+                  type="button"
+                  className="media-lightbox__arrow media-lightbox__arrow--prev"
+                  onClick={lightboxGoPrev}
+                  aria-label="Foto anterior"
+                  disabled={lightboxIndex === 0}
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  className="media-lightbox__arrow media-lightbox__arrow--next"
+                  onClick={lightboxGoNext}
+                  aria-label="Próxima foto"
+                  disabled={lightboxIndex === media.length - 1}
+                >
+                  ›
+                </button>
+
+                <div className="media-lightbox__counter">
+                  {(lightboxIndex ?? 0) + 1} / {media.length}
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </dialog>
     </div>
   )
 }
