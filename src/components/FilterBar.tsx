@@ -41,7 +41,8 @@ function FilterBar({ sortOrder, hideSold, onSortChange, onHideSoldToggle }: Filt
         aria-pressed={hideSold}
         onClick={onHideSoldToggle}
       >
-        {hideSold ? 'Mostrar vendidos' : 'Esconder vendidos'}
+        <span className="filter-bar__toggle-box" aria-hidden="true" />
+        Esconder vendidos
       </button>
     </div>
   )
