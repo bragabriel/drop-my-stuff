@@ -1,47 +1,39 @@
-import type { CategoryId } from '../types/item'
-import { CATEGORIES } from '../types/item'
 import './FilterBar.css'
 
+export const SORT_OPTIONS = ['recentes', 'menor-preco', 'maior-preco'] as const
+
+export type SortOrder = (typeof SORT_OPTIONS)[number]
+
+const SORT_LABELS: Record<SortOrder, string> = {
+  recentes: 'Mais recentes',
+  'menor-preco': 'Menor preço',
+  'maior-preco': 'Maior preço',
+}
+
 interface FilterBarProps {
-  activeCategory: CategoryId | 'todos'
-  countsByCategory: Record<CategoryId, number>
-  totalCount: number
+  sortOrder: SortOrder
   hideSold: boolean
-  onCategoryChange: (category: CategoryId | 'todos') => void
+  onSortChange: (sortOrder: SortOrder) => void
   onHideSoldToggle: () => void
 }
 
-function FilterBar({
-  activeCategory,
-  countsByCategory,
-  totalCount,
-  hideSold,
-  onCategoryChange,
-  onHideSoldToggle,
-}: FilterBarProps) {
+function FilterBar({ sortOrder, hideSold, onSortChange, onHideSoldToggle }: FilterBarProps) {
   return (
     <div className="filter-bar">
-      <div className="filter-bar__chips" role="group" aria-label="Filtrar por categoria">
-        <button
-          type="button"
-          className="filter-bar__chip"
-          aria-pressed={activeCategory === 'todos'}
-          onClick={() => onCategoryChange('todos')}
+      <label className="filter-bar__sort">
+        <span className="filter-bar__sort-label">Ordenar por</span>
+        <select
+          className="filter-bar__select"
+          value={sortOrder}
+          onChange={(event) => onSortChange(event.target.value as SortOrder)}
         >
-          Tudo <span className="filter-bar__count">{totalCount}</span>
-        </button>
-        {CATEGORIES.map((category) => (
-          <button
-            key={category.id}
-            type="button"
-            className="filter-bar__chip"
-            aria-pressed={activeCategory === category.id}
-            onClick={() => onCategoryChange(category.id)}
-          >
-            {category.label} <span className="filter-bar__count">{countsByCategory[category.id]}</span>
-          </button>
-        ))}
-      </div>
+          {SORT_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+              {SORT_LABELS[option]}
+            </option>
+          ))}
+        </select>
+      </label>
 
       <button
         type="button"

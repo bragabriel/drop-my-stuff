@@ -1,47 +1,37 @@
 .filter-bar {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-sm);
 }
 
-/* Quebra em linhas em vez de rolar: sao so cinco categorias curtas, e
-   rolagem horizontal escondia tres delas no celular. */
-.filter-bar__chips {
+.filter-bar__sort {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3xs) var(--space-2xs);
+  align-items: center;
+  gap: var(--space-2xs);
 }
 
-.filter-bar__chip {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3xs);
-  min-height: 44px;
-  padding: var(--space-2xs) var(--space-sm);
+.filter-bar__sort-label {
   font-size: var(--text-sm);
   color: var(--text-muted);
-  background-color: transparent;
-  border: none;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.filter-bar__chip[aria-pressed='true'] {
+.filter-bar__select {
+  min-height: 44px;
+  padding: var(--space-2xs) var(--space-sm);
+  font: inherit;
+  font-size: var(--text-sm);
   color: var(--text);
-  font-weight: 500;
   background-color: var(--surface);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
 }
 
-.filter-bar__chip:hover {
-  color: var(--text);
-}
-
-/* Sem opacity: ela rebaixava o cinza abaixo do contraste minimo de AA. */
-.filter-bar__count {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
+.filter-bar__select:hover,
+.filter-bar__select:focus-visible {
+  border-color: var(--text);
 }
 
 .filter-bar__toggle {

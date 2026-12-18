@@ -1,52 +1,38 @@
 import { useMemo, useState } from 'react'
-import type { CategoryId, Item } from '../types/item'
-import { CATEGORIES } from '../types/item'
+import type { Item } from '../types/item'
 import { ITEMS } from '../data/items'
 import ItemCard from './ItemCard'
-import FilterBar from './FilterBar'
+import FilterBar, { SORT_OPTIONS } from './FilterBar'
+import type { SortOrder } from './FilterBar'
 import './Showcase.css'
 
-const CATEGORY_PARAM = 'categoria'
+const SORT_PARAM = 'ordenar'
 
-function readCategoryFromUrl(): CategoryId | 'todos' {
-  const value = new URLSearchParams(window.location.search).get(CATEGORY_PARAM)
-  const match = CATEGORIES.find((category) => category.id === value)
-  return match ? match.id : 'todos'
+function readSortFromUrl(): SortOrder {
+  const value = new URLSearchParams(window.location.search).get(SORT_PARAM)
+  const match = SORT_OPTIONS.find((option) => option === value)
+  return match ?? 'recentes'
 }
 
-function writeCategoryToUrl(category: CategoryId | 'todos'): void {
+function writeSortToUrl(sortOrder: SortOrder): void {
   const url = new URL(window.location.href)
-  if (category === 'todos') {
-    url.searchParams.delete(CATEGORY_PARAM)
+  if (sortOrder === 'recentes') {
+    url.searchParams.delete(SORT_PARAM)
   } else {
-    url.searchParams.set(CATEGORY_PARAM, category)
+    url.searchParams.set(SORT_PARAM, sortOrder)
   }
   window.history.replaceState(null, '', url)
 }
 
 function Showcase() {
-  const [activeCategory, setActiveCategory] = useState<CategoryId | 'todos'>(() => readCategoryFromUrl())
+  const [sortOrder, setSortOrder] = useState<SortOrder>(() => readSortFromUrl())
   const [hideSold, setHideSold] = useState(false)
 
-  const countsByCategory = useMemo(() => {
-    const counts = {} as Record<CategoryId, number>
-    for (const category of CATEGORIES) {
-      counts[category.id] = 0
-    }
-    for (const item of ITEMS) {
-      counts[item.category] += 1
-    }
-    return counts
-  }, [])
-
   const visibleItems = useMemo(() => {
-    const filtered = ITEMS.filter((item) => {
-      const matchesCategory = activeCategory === 'todos' || item.category === activeCategory
-      const matchesSold = !hideSold || item.sold !== true
-      return matchesCategory && matchesSold
-    })
+    const filtered = ITEMS.filter((item) => !hideSold || item.sold !== true)
 
-    // Disponíveis primeiro, vendidos por último; ordem de lote preservada dentro de cada grupo.
+    // Disponíveis primeiro, vendidos por último; preço só ordena dentro do
+    // grupo disponível, já que itens vendidos não exibem preço.
     const available: Item[] = []
     const sold: Item[] = []
     for (const item of filtered) {
@@ -56,18 +42,21 @@ function Showcase() {
         available.push(item)
       }
     }
+
+    if (sortOrder === 'menor-preco') {
+      available.sort((a, b) => (a.price ?? 0) - (b.price ?? 0))
+    } else if (sortOrder === 'maior-preco') {
+      available.sort((a, b) => (b.price ?? 0) - (a.price ?? 0))
+    }
+
     return [...available, ...sold]
-  }, [activeCategory, hideSold])
+  }, [sortOrder, hideSold])
 
   const soldCount = useMemo(() => visibleItems.filter((item) => item.sold === true).length, [visibleItems])
 
-  function handleCategoryChange(category: CategoryId | 'todos') {
-    setActiveCategory(category)
-    writeCategoryToUrl(category)
-  }
-
-  function handleClearFilter() {
-    handleCategoryChange('todos')
+  function handleSortChange(order: SortOrder) {
+    setSortOrder(order)
+    writeSortToUrl(order)
   }
 
   return (
@@ -83,11 +72,9 @@ function Showcase() {
       </div>
 
       <FilterBar
-        activeCategory={activeCategory}
-        countsByCategory={countsByCategory}
-        totalCount={ITEMS.length}
+        sortOrder={sortOrder}
         hideSold={hideSold}
-        onCategoryChange={handleCategoryChange}
+        onSortChange={handleSortChange}
         onHideSoldToggle={() => setHideSold((value) => !value)}
       />
 
@@ -102,7 +89,7 @@ function Showcase() {
       ) : (
         <div className="showcase__empty">
           <p>Não tem nada aqui nesse filtro.</p>
-          <button type="button" className="showcase__empty-action" onClick={handleClearFilter}>
+          <button type="button" className="showcase__empty-action" onClick={() => setHideSold(false)}>
             Ver tudo
           </button>
         </div>
