@@ -130,9 +130,9 @@ export const ITEMS: Item[] = [
     category: 'eletronicos',
     condition: 'bom',
     media: [
-      { type: 'image', src: itemImage('monitor-husky-3.webp'), alt: 'Monitor Husky Gaming curvo ligado exibindo papel de parede, visto de frente' },
-      { type: 'image', src: itemImage('monitor-husky.webp'), alt: 'Parte traseira do monitor Husky Gaming com fita de LED amarela' },
-      { type: 'image', src: itemImage('monitor-husky-2.webp'), alt: 'Menu de configurações de exibição mostrando o monitor modelo 24G30E' },
+      { type: 'image', src: itemImage('monitor-husky.webp'), alt: 'Monitor Husky Gaming curvo ligado exibindo papel de parede, visto de frente' },
+      { type: 'image', src: itemImage('monitor-husky-2.webp'), alt: 'Monitor Husky Gaming curvo ligado, visto de frente em ângulo lateral' },
+      { type: 'image', src: itemImage('monitor-husky-3.webp'), alt: 'Parte traseira do monitor Husky Gaming com logo e fita de LED amarela' },
     ],
   },
   {
