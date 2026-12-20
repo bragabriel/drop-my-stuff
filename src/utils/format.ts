@@ -4,6 +4,7 @@ const currencyFormatter = new Intl.NumberFormat('pt-BR', {
 });
 
 export function formatPrice(price: number): string {
+  if (price === 0) return 'Grátis';
   return currencyFormatter.format(price);
 }
 
